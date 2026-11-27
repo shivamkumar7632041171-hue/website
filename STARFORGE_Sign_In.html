@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1120">
+<meta name="description" content="STARFORGE crew sign-in page prototype.">
+<title>STARFORGE — Crew Sign In</title>
+<style>
+:root{--bg:#080f1d;--panel:#0d1b2c;--panel2:#102238;--cyan:#00e5ff;--cyan-soft:#7cf3ff;--text:#eef8ff;--muted:#91a8bb;--line:rgba(140,204,225,.16)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 12%,rgba(0,229,255,.10),transparent 35%),radial-gradient(ellipse at 10% 90%,rgba(23,95,145,.15),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,76px);border-bottom:1px solid var(--line);background:rgba(8,15,29,.72);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:13px;font-size:14.9px;font-weight:850;letter-spacing:.2em}
+.brand-mark{width:29px;height:29px;border:1px solid var(--cyan);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 18px #00e5ff33}
+.brand-mark span{transform:rotate(-45deg);color:var(--cyan);font-size:17.2px}
+.top-note{font-size:13.8px;color:var(--muted)}.top-note a{color:var(--cyan-soft);font-weight:700;margin-left:5px}
+main{width:min(1050px,calc(100% - 36px));min-height:calc(100vh - 142px);margin:auto;display:grid;grid-template-columns:1fr .9fr;gap:clamp(28px,7vw,100px);align-items:center;padding:50px 0}
+.intro{padding:20px 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(46px,5vw,71.3px);line-height:1.02;letter-spacing:-.045em;margin:23px 0 18px}h1 span{color:var(--cyan)}
+.lead{color:#a9bdce;font-size:16.1px;line-height:1.8;max-width:410px}
+.points{display:grid;gap:16px;margin-top:35px}.point{display:flex;align-items:center;gap:12px;color:#a9bdce;font-size:13.8px}.point-icon{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--cyan);flex:none}
+.login-card{background:linear-gradient(145deg,rgba(16,34,56,.97),rgba(10,24,41,.97));border:1px solid rgba(112,205,226,.2);border-radius:18px;padding:clamp(25px,4vw,40px);box-shadow:0 24px 80px rgba(0,0,0,.26)}
+.card-head{margin-bottom:30px}.card-head h2{font-size:27.6px;margin:0 0 8px;letter-spacing:-.025em}.card-head p{font-size:13.8px;color:var(--muted);margin:0;line-height:1.6}
+.field{margin:19px 0}.field label{display:block;font-size:12.6px;color:#c7d7e4;font-weight:650;margin:0 0 8px}
+input{width:100%;height:47px;border:1px solid rgba(145,184,205,.2);border-radius:8px;background:#091727;color:var(--text);padding:0 13px;outline:none;transition:.2s}
+input::placeholder{color:#587086}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00e5ff12}
+.password-wrap{position:relative}.password-wrap input{padding-right:62px}
+.show-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--cyan-soft);font-size:11.5px;font-weight:750;padding:7px;cursor:pointer}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 24px;font-size:11.5px;color:var(--muted)}
+.remember{display:flex;align-items:center;gap:7px}.remember input{width:14px;height:14px;accent-color:var(--cyan)}
+.form-row a,.register a{color:var(--cyan-soft);font-weight:700}
+.submit{width:100%;height:49px;border:0;border-radius:8px;background:linear-gradient(100deg,#00cfe8,#4deaff);color:#03131d;font-weight:850;font-size:13.8px;letter-spacing:.04em;box-shadow:0 8px 26px #00dff022;cursor:pointer;transition:.2s}
+.submit:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.register{text-align:center;color:var(--muted);font-size:12.6px;margin:22px 0 0}.register a{margin-left:4px}
+.notice{display:none;border-radius:8px;padding:12px 14px;font-size:12.6px;line-height:1.6;margin-top:16px}.notice.show{display:block}.notice.info{background:#103047;border:1px solid #28728a;color:#c9f7ff}.notice.error{background:#421e2b;border:1px solid #a64d60;color:#ffd6dc}
+.security{display:flex;gap:9px;margin-top:25px;color:#718ba0;font-size:11.5px;line-height:1.6}.security span{color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#617b90;font-size:11.5px}
+@media(max-width:780px){main{grid-template-columns:1fr;max-width:540px;padding:28px 0 45px;gap:20px}.intro{padding:0}.points{display:none}h1{font-size:49.4px;margin:15px 0 12px}.lead{max-width:540px}}
+@media(max-width:520px){.topbar{height:66px;padding:0 18px}.top-note{font-size:11.5px}main{width:calc(100% - 24px);padding-top:22px}.login-card{padding:23px 18px}h1{font-size:44.8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="STARFORGE">
+    <span class="brand-mark"><span>✦</span></span><span>STARFORGE</span>
+  </a>
+  <div class="top-note">New to STARFORGE?<a href="STARFORGE_Registration.html">Register</a></div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">Crew portal / secure access</div>
+    <h1>Welcome<br>back to <span>mission<br>control.</span></h1>
+    <p class="lead">Sign in with your registered service email to return to your STARFORGE workspace and continue planning your habitat mission.</p>
+    <div class="points">
+      <div class="point"><span class="point-icon">▦</span><span>Continue to your personal mission dashboard</span></div>
+      <div class="point"><span class="point-icon">⌁</span><span>Access your saved habitat planning workspace</span></div>
+      <div class="point"><span class="point-icon">◇</span><span>Use your authorised crew account credentials</span></div>
+    </div>
+  </section>
+  <section class="login-card" aria-labelledby="loginTitle">
+    <div class="card-head"><h2 id="loginTitle">Crew sign in</h2><p>Enter your account credentials to continue.</p></div>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Service email</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="Enter your registered service email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="show-pass" type="button" id="togglePassword">SHOW</button></div>
+      </div>
+      <div class="form-row">
+        <label class="remember"><input type="checkbox" id="remember"> Remember this device</label>
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+      <button class="submit" type="submit">SIGN IN TO STARFORGE&nbsp; →</button>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <p class="register">Don't have a crew account?<a href="STARFORGE_Registration.html">Register here</a></p>
+      <div class="security"><span>◇</span><span>Prototype notice: sign-in is not connected to an authentication service or database. Credentials are not transmitted, checked against an account, or saved.</span></div>
+    </form>
+  </section>
+</main>
+<footer>STARFORGE · HABITAT LAYOUT PLANNING WORKSPACE</footer>
+<script src="js/app.js"></script>
+<script>
+
+const form=document.getElementById('loginForm'),notice=document.getElementById('notice');
+if(new URLSearchParams(location.search).has('registered')){notice.textContent='Registration complete. Sign in with your new demo account.';notice.className='notice info show';}
+document.getElementById('togglePassword').addEventListener('click',()=>{const f=document.getElementById('password'),show=f.type==='password';f.type=show?'text':'password';document.getElementById('togglePassword').textContent=show?'HIDE':'SHOW';});
+form.addEventListener('submit',e=>{
+ e.preventDefault();if(!form.checkValidity()){form.reportValidity();return;}
+ const email=document.getElementById('email').value.trim().toLowerCase(),password=document.getElementById('password').value;
+ const account=SF.accounts().find(a=>a.email===email&&a.password===password);
+ if(!account){notice.textContent='No matching demo account was found. Check your details or create a crew account.';notice.className='notice error show';return;}
+ SF.set('session',{name:account.name,email:account.email,agency:account.agency,role:account.role});
+ location.href='dashboard.html';
+});
+document.getElementById('forgotLink').addEventListener('click',e=>{e.preventDefault();notice.textContent='For this frontend demo, create a new account if you have forgotten the demo password. No email recovery is connected.';notice.className='notice info show';});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STARFORGE — Mission Configuration</title><link rel="stylesheet" href="css/style.css"><style>
+body{background:radial-gradient(ellipse at 85% 0%,#063b4c55,transparent 35%),var(--bg);font-size:18.4px}.page-head{padding:48px 0 28px}.page-head h1{font-size:clamp(39.1px,4.2vw,55.2px);line-height:1.15;letter-spacing:-.035em;margin:14px 0}.page-head p{max-width:720px;color:#c0ced9;font-size:18.4px;line-height:1.8}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;padding-bottom:70px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.field.full{grid-column:1/-1}.field label{display:block;font-size:16.1px;color:#d5e1e9;margin-bottom:9px;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid #8fb4c544;background:#091727;color:var(--text);border-radius:8px;padding:13px 14px;outline:none;font-size:17.2px}.field input,.field select{height:49px}.field textarea{min-height:116px;resize:vertical;line-height:1.6}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00e5ff12}.subhead{font-size:13.8px;letter-spacing:.14em;color:var(--cyan);font-weight:800;margin:27px 0 16px;padding-bottom:11px;border-bottom:1px solid var(--line)}.aside-card{position:sticky;top:92px}.aside-card h3{margin:0 0 12px;font-size:21.8px}.aside-card p,.aside-card li{font-size:16.1px;color:#bdcbd6;line-height:1.75}.aside-card ul{padding-left:20px}.actions{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}.actions .btn{font-size:13.8px;padding:13px 18px}.status{font-size:14.9px;margin-top:14px;color:var(--cyan2);display:none}.status.show{display:block}
+.context-chip{padding:9px 13px;border:1px solid #00e5ff45;border-radius:7px;background:#102238}.topnav .navlinks{gap:12px}.topnav .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid #00e5ff44;border-radius:8px;background:#102238;color:#d8f7ff;font-size:13.8px;font-weight:700;transition:.2s}.topnav .navlinks a:hover{border-color:var(--cyan);background:#12334a;color:#fff;transform:translateY(-1px)}@media(max-width:850px){.layout{grid-template-columns:1fr}.aside-card{position:static}}@media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{flex-direction:column}.actions .btn{width:100%}.page-head{padding-top:32px}.page-head p{font-size:17.2px}}
+</style></head><body>
+<header class="topnav"><a class="brand" href="index.html"><span class="brand-mark"><span>✦</span></span>STARFORGE</a><nav class="navlinks"><a href="dashboard.html">Dashboard</a><a href="design-studio.html">Design studio</a><a href="index.html">Exit</a></nav></header>
+<main class="container"><section class="page-head"><div class="eyebrow context-chip">Workspace / mission setup</div><h1>Mission configuration</h1><p>Define the mission context before planning the habitat interior. These fields are a starting point for the design workflow; no mission data is uploaded or stored in this prototype.</p></section>
+<div class="layout"><section class="panel"><form id="missionForm">
+<div class="subhead">01 / Mission identity</div><div class="form-grid">
+<div class="field full"><label for="missionName">Mission name / reference</label><input id="missionName" placeholder="Enter a mission name" required></div>
+<div class="field"><label for="destination">Destination / operating environment</label><select id="destination" required><option value="" disabled selected>Select environment</option><option>Low Earth orbit</option><option>Lunar surface</option><option>Mars transit</option><option>Mars surface</option><option>Other / not specified</option></select></div>
+<div class="field"><label for="duration">Mission duration</label><input id="duration" type="number" min="1" placeholder="Duration in days" required></div>
+</div>
+<div class="subhead">02 / Crew requirements</div><div class="form-grid">
+<div class="field"><label for="crew">Crew capacity</label><input id="crew" type="number" min="1" max="100" placeholder="Number of crew members" required></div>
+<div class="field"><label for="shift">Operational schedule</label><select id="shift"><option value="" selected>Select if known</option><option>Single shared schedule</option><option>Two-shift operation</option><option>Three-shift operation</option><option>Flexible / mission-defined</option></select></div>
+<div class="field full"><label for="requirements">Key mission requirements <span class="muted">(optional)</span></label><textarea id="requirements" placeholder="Describe mission-specific habitat needs, equipment or activity requirements. Avoid entering classified information."></textarea></div>
+</div>
+<div class="actions"><a class="btn ghost" href="dashboard.html">Cancel</a><button class="btn" type="submit">Continue to design studio&nbsp; →</button></div><div id="status" class="status" role="status"></div>
+</form></section>
+<aside class="panel aside-card"><div class="eyebrow">Planning note</div><h3>Keep the outer structure fixed.</h3><p>STARFORGE's current concept uses a predefined spacecraft shell. Mission configuration informs the interior plan; it does not change the spacecraft's external shape.</p><ul><li>Define the mission context.</li><li>Specify crew capacity and duration.</li><li>Continue to the 2D interior design workspace.</li></ul><p><strong class="muted">Prototype:</strong> form values are used only for this page interaction and are not saved to a database.</p></aside></div></main>
+<footer class="footer">STARFORGE · MISSION CONFIGURATION</footer>
+<script src="js/app.js"></script>
+<script>
+
+if(!SF.requireUser()){}
+const form=document.getElementById('missionForm');
+const existingId=new URLSearchParams(location.search).get('id');
+if(existingId){const m=SF.missions().find(x=>x.id===existingId);if(m){['missionName','destination','duration','crew','shift','requirements'].forEach(k=>{if(m[k]!==undefined)document.getElementById(k).value=m[k]});}}
+form.addEventListener('submit',e=>{
+ e.preventDefault();if(!form.checkValidity()){form.reportValidity();return;}
+ const data={id:existingId||('mission-'+Date.now()),name:document.getElementById('missionName').value.trim(),missionName:document.getElementById('missionName').value.trim(),destination:document.getElementById('destination').value,duration:document.getElementById('duration').value,crew:document.getElementById('crew').value,shift:document.getElementById('shift').value,requirements:document.getElementById('requirements').value,updatedAt:new Date().toISOString()};
+ const missions=SF.missions(),idx=missions.findIndex(x=>x.id===data.id);if(idx>=0)missions[idx]=data;else missions.unshift(data);
+ SF.set('missions',missions);SF.set('currentMission',data.id);
+ const status=document.getElementById('status');status.textContent='Mission saved in this browser. Opening the 2D Design Studio…';status.classList.add('show');
+ setTimeout(()=>location.href='design-studio.html?mission='+encodeURIComponent(data.id),500);
+});
+
+</script></body></html>
